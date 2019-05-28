@@ -1,0 +1,56 @@
+package ss.virovitica.factorynews3.main;
+
+import javax.inject.Inject;
+import io.reactivex.android.schedulers.AndroidSchedulers;
+import io.reactivex.disposables.CompositeDisposable;
+import io.reactivex.observers.DisposableObserver;
+import io.reactivex.schedulers.Schedulers;
+import ss.virovitica.factorynews3.general.Listener;
+import ss.virovitica.factorynews3.model.ArticlesStorage;
+import ss.virovitica.factorynews3.net.ApiClient;
+
+public class MainInteractor implements IMainInteractor {
+    //members
+    private CompositeDisposable mDisposable;
+    private final ApiClient mClient;
+
+    //constructor
+    @Inject
+    public MainInteractor(ApiClient client){
+        mClient = client;
+    }
+
+    //functions
+
+    //***IMainInteractor***//
+
+    @Override
+    public void getArticles(final Listener listener) {
+        mDisposable = new CompositeDisposable();
+        listener.showLoadingDialog();
+        mDisposable.add(mClient.getAllArticles()
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribeWith(new DisposableObserver<ArticlesStorage>() {
+                    @Override
+                    public void onNext(ArticlesStorage articlesStorage) {
+                        //TODO: STICK THE ARTICLES IN THE DATABASE
+                        listener.onSuccess();
+                        listener.hideLoadingDialog();
+                    }
+                    @Override
+                    public void onError(Throwable e) {
+                        listener.onError();
+                    }
+                    @Override
+                    public void onComplete() {}
+                }));
+    }
+
+    @Override
+    public void unsubscribe() {
+        if(mDisposable != null && !mDisposable.isDisposed()) {
+            mDisposable.dispose();
+        }
+    }
+}
