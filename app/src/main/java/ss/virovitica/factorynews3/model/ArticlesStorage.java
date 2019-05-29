@@ -1,5 +1,6 @@
 package ss.virovitica.factorynews3.model;
 
+import io.realm.RealmList;
 import io.realm.RealmObject;
 
 /**
@@ -10,7 +11,7 @@ public class ArticlesStorage extends RealmObject {
     private String status;
     private String source;
     private String sortBy;
-    private Article[] articles;
+    private RealmList<Article> articles;
 
     //getters
     public String getStatus() {
@@ -23,6 +24,10 @@ public class ArticlesStorage extends RealmObject {
         return sortBy;
     }
     public Article[] getArticles() {
-        return articles;
+        Article[] articlesArray = new Article[articles.size()];
+        for (int i = 0; i < articles.size(); i++) {
+            articlesArray[i] = articles.get(i);
+        }
+        return articlesArray;
     }
 }

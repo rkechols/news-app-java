@@ -9,12 +9,10 @@ import io.realm.RealmResults;
 public class ArticleDatabase implements IArticleDatabase {
     //members
     private final Realm mRealm;
-    private Article[] mArticles;
 
     @Inject
     ArticleDatabase(Realm realm){
         mRealm = realm;
-        mArticles = new Article[0];
     }
 
     //functions
@@ -32,7 +30,7 @@ public class ArticleDatabase implements IArticleDatabase {
     }
 
     @Override
-    public void setArticles(Article[] articles) {
-        mArticles = articles;
+    public void setArticles(ArticlesStorage articles) {
+        mRealm.copyToRealm(articles);
     }
 }

@@ -40,7 +40,7 @@ public class MainInteractor implements IMainInteractor {
                 .subscribeWith(new DisposableObserver<ArticlesStorage>() {
                     @Override
                     public void onNext(ArticlesStorage articlesStorage) {
-                        mDatabase.setArticles(articlesStorage.getArticles());
+                        mDatabase.setArticles(articlesStorage);
                         listener.onSuccess();
                         mRefresher.hideLoadingDialog();
                     }
