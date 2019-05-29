@@ -7,11 +7,11 @@ import dagger.Provides;
 class AppModule {
     @Provides
     MainModule provideMainModule(){
-
+        return null; //TODO
     }
     @Provides
     PagerModule providePagerModule(){
-
+        return null; //TODO
     }
 
     //appModule providea MainModule, PagerModule

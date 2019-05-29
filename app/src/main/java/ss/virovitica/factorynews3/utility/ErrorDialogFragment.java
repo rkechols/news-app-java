@@ -12,6 +12,8 @@ import ss.virovitica.factorynews3.R;
  * an error dialog that pops up when we encounter an error
  */
 public class ErrorDialogFragment extends DialogFragment {
+    //constants
+    public static final String ERROR_DIALOG = "echols.ErrorDialog";
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState){

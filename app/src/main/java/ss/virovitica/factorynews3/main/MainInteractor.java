@@ -7,12 +7,14 @@ import io.reactivex.observers.DisposableObserver;
 import io.reactivex.schedulers.Schedulers;
 import ss.virovitica.factorynews3.general.Listener;
 import ss.virovitica.factorynews3.model.ArticlesStorage;
+import ss.virovitica.factorynews3.model.IArticleDatabase;
 import ss.virovitica.factorynews3.net.ApiClient;
 
 public class MainInteractor implements IMainInteractor {
     //members
     private CompositeDisposable mDisposable;
-    private final ApiClient mClient;
+    private final ApiClient mClient; //TODO
+    private IArticleDatabase mDatabase; //TODO
 
     //constructor
     @Inject
@@ -34,7 +36,7 @@ public class MainInteractor implements IMainInteractor {
                 .subscribeWith(new DisposableObserver<ArticlesStorage>() {
                     @Override
                     public void onNext(ArticlesStorage articlesStorage) {
-                        //TODO: STICK THE ARTICLES IN THE DATABASE
+                        mDatabase.setArticles(articlesStorage.getArticles());
                         listener.onSuccess();
                         listener.hideLoadingDialog();
                     }

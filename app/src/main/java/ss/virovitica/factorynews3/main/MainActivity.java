@@ -3,11 +3,13 @@ package ss.virovitica.factorynews3.main;
 import android.app.ProgressDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.support.v7.widget.LinearLayoutManager;
+import android.support.v7.widget.RecyclerView;
 import ss.virovitica.factorynews3.R;
 import ss.virovitica.factorynews3.adapter.ArticleListAdapter;
 import ss.virovitica.factorynews3.model.Article;
 import ss.virovitica.factorynews3.utility.ErrorDialogFragment;
-import static ss.virovitica.factorynews3.article.ArticleFragment.ERROR_DIALOG;
+import static ss.virovitica.factorynews3.utility.ErrorDialogFragment.ERROR_DIALOG;
 
 public class MainActivity extends AppCompatActivity implements IMainView {
     //members
@@ -25,6 +27,11 @@ public class MainActivity extends AppCompatActivity implements IMainView {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        //set up the RecyclerView
+        RecyclerView mArticlesRecyclerView = findViewById(R.id.news_recyclerView);
+        mArticlesRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+        mAdapter = new ArticleListAdapter(MainActivity.this);
+        mArticlesRecyclerView.setAdapter(mAdapter);
     }
 
     @Override

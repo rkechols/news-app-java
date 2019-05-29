@@ -11,18 +11,18 @@ import ss.virovitica.factorynews3.pager.IPagerView;
 class PagerModule {
     @Provides
     IPagerView providePagerView(){
-
+        return null; //TODO
     }
     @Provides
     IPagerPresenter providePagerPresenter(){
-
+        return null; //TODO
     }
     @Provides
     IPagerInteractor providePagerInteractor(){
-
+        return null; //TODO
     }
     @Provides
     IPagerModel providePagerModel(){
-
+        return null; //TODO
     }
 }

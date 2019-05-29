@@ -1,22 +1,53 @@
 package ss.virovitica.factorynews3.pager;
 
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.support.annotation.Nullable;
 import android.support.v4.view.ViewPager;
 import android.support.v7.app.AppCompatActivity;
+import ss.virovitica.factorynews3.R;
 import ss.virovitica.factorynews3.adapter.ArticlePagerAdapter;
+import ss.virovitica.factorynews3.model.Article;
+import ss.virovitica.factorynews3.utility.ErrorDialogFragment;
+import static ss.virovitica.factorynews3.utility.ErrorDialogFragment.ERROR_DIALOG;
 
-public class PagerActivity extends AppCompatActivity {
+public class PagerActivity extends AppCompatActivity implements IPagerView {
     //constants
     private static final String EXTRA_ARTICLE_FOCUS_INDEX = "ss.virovitica.factorynews3.pager.PagerActivity.EXTRA_ARTICLE_FOCUS_INDEX";
     private static final String KEY_CURRENT_ARTICLE_INDEX = "ss.virovitica.factorynews3.pager.PagerActivity.KEY_CURRENT_ARTICLE_INDEX";
 
     //members
+    private IPagerPresenter mPresenter; //TODO
     private ArticlePagerAdapter mAdapter;
     private ViewPager mPager;
+    private int mStartPageIndex = -1;
+    private boolean mIsNew;
+    private boolean mIsVisible;
+    private ProgressDialog mProgressDialog;
+    private boolean mDialogIsShown;
 
     //functions
+
+    //***AppCompatActivity***//
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        mAdapter = new ArticlePagerAdapter(getSupportFragmentManager());
+        mPager = findViewById(R.id.article_pager);
+        mPager.setAdapter(mAdapter);
+        //read the info from the intent of what article we want to show first
+        Intent intent = getIntent();
+        if(intent != null){
+            mStartPageIndex = intent.getIntExtra(EXTRA_ARTICLE_FOCUS_INDEX, 0);
+            intent.removeExtra(EXTRA_ARTICLE_FOCUS_INDEX);
+        }
+        mIsNew = true;
+        mPresenter.getArticles();
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_pager);
+    }
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
@@ -29,5 +60,39 @@ public class PagerActivity extends AppCompatActivity {
         Intent intent = new Intent(context, PagerActivity.class);
         intent.putExtra(EXTRA_ARTICLE_FOCUS_INDEX, articleIndex);
         return intent;
+    }
+
+    //***IPagerView***//
+
+    @Override
+    public void setArticles(Article[] articles) {
+        mAdapter.setArticles(articles);
+        mAdapter.notifyDataSetChanged();
+    }
+
+    @Override
+    public void showErrorDialog() {
+        ErrorDialogFragment errorDialog = new ErrorDialogFragment();
+        errorDialog.show(getSupportFragmentManager(), ERROR_DIALOG);
+    }
+
+    @Override
+    public void showLoadingDialog() {
+        if(mIsVisible) {
+            mProgressDialog = new ProgressDialog(this); //TODO
+            mProgressDialog.setMessage(getString(R.string.loading_message));
+            mProgressDialog.setIndeterminate(false);
+            mProgressDialog.setCancelable(false);
+            mProgressDialog.show();
+            mDialogIsShown = true;
+        }
+    }
+
+    @Override
+    public void hideLoadingDialog() {
+        if(mDialogIsShown && mProgressDialog != null){
+            mProgressDialog.hide();
+            mProgressDialog = null;
+        }
     }
 }

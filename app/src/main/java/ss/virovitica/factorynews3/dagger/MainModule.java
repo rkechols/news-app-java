@@ -11,18 +11,18 @@ import ss.virovitica.factorynews3.main.IMainView;
 class MainModule {
     @Provides
     IMainView provideMainView(){
-
+        return null; //TODO
     }
     @Provides
     IMainPresenter provideMainPresenter(){
-
+        return null; //TODO
     }
     @Provides
     IMainInteractor provideMainInteractor(){
-
+        return null; //TODO
     }
     @Provides
     IMainModel provideMainModel(){
-
+        return null; //TODO
     }
 }

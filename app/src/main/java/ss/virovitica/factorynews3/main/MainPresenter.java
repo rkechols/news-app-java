@@ -1,12 +1,13 @@
 package ss.virovitica.factorynews3.main;
 
 import ss.virovitica.factorynews3.general.Listener;
-import ss.virovitica.factorynews3.model.Article;
+import ss.virovitica.factorynews3.model.IArticleDatabase;
 
 public class MainPresenter implements IMainPresenter, Listener {
     //members
     private IMainView mView; //TODO
     private IMainInteractor mInteractor; //TODO
+    private IArticleDatabase mDatabase; //TODO
 
     //functions
 
@@ -26,8 +27,7 @@ public class MainPresenter implements IMainPresenter, Listener {
 
     @Override
     public void onSuccess() {
-        Article[] articles = null; //TODO: pull articles from the database
-        mView.setArticles(articles);
+        mView.setArticles(mDatabase.getArticles());
     }
 
     @Override

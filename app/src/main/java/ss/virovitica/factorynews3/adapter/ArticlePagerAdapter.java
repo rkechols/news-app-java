@@ -3,8 +3,8 @@ package ss.virovitica.factorynews3.adapter;
 import android.support.v4.app.Fragment;
 import android.support.v4.app.FragmentManager;
 import android.support.v4.app.FragmentStatePagerAdapter;
-import ss.virovitica.factorynews3.model.Article;
 import ss.virovitica.factorynews3.pager.ArticleFragment;
+import ss.virovitica.factorynews3.model.Article;
 
 public class ArticlePagerAdapter extends FragmentStatePagerAdapter {
     //members

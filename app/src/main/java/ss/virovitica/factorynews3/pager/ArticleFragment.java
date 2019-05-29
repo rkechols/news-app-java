@@ -1,6 +1,5 @@
-package ss.virovitica.factorynews3.article;
+package ss.virovitica.factorynews3.pager;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.annotation.Nullable;
@@ -13,33 +12,30 @@ import android.widget.TextView;
 import com.bumptech.glide.Glide;
 import ss.virovitica.factorynews3.R;
 import ss.virovitica.factorynews3.model.Article;
+import ss.virovitica.factorynews3.model.IArticleDatabase;
 import ss.virovitica.factorynews3.utility.ErrorDialogFragment;
+import static ss.virovitica.factorynews3.utility.ErrorDialogFragment.ERROR_DIALOG;
 
 /**
  * fragment which displays a single article in full
  */
-public class ArticleFragment extends Fragment implements IArticleView {
-    //constants
-    private static final String KEY_ARTICLE_FOCUS = "edu.echols.bluefactorynews.view.fragment.KEY_ARTICLE_FOCUS";
-    public static final String ERROR_DIALOG = "echols.errorDialog";
+public class ArticleFragment extends Fragment {
     //members
-    private int mPageNumber;
-    private IArticlePresenter mPresenter; //TODO
+    private Article mArticle;
+    private IArticleDatabase mDatabase; //TODO
 
     //functions
 
-    public static ArticleFragment newInstance(int articleIndex){
-        ArticleFragment newFragment = new ArticleFragment(); //TODO
-        Bundle args = new Bundle(); //TODO
-        args.putInt(KEY_ARTICLE_FOCUS, articleIndex);
-        newFragment.setArguments(args);
-        return newFragment;
+    public void setArticle(int index) {
+        mArticle = mDatabase.getArticles()[index];
     }
 
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        mPageNumber = getArguments() != null ? getArguments().getInt(KEY_ARTICLE_FOCUS) : 0;
+    //***Fragment***///
+
+    public static ArticleFragment newInstance(int index){
+        ArticleFragment newFragment = new ArticleFragment(); //TODO
+        newFragment.setArticle(index);
+        return newFragment;
     }
 
     @Nullable
@@ -50,12 +46,11 @@ public class ArticleFragment extends Fragment implements IArticleView {
         ImageView topImage = v.findViewById(R.id.top_image);
         TextView titleText = v.findViewById(R.id.title_text);
         TextView bodyText = v.findViewById(R.id.body_text);
-        Article article = getArticle(mPageNumber);
-        if(article != null){
+        if(mArticle != null){
             //load the article image and text
-            Glide.with(this).load(article.getImageURLString()).into(topImage);
-            titleText.setText(article.getTitle());
-            bodyText.setText(article.getDescription());
+            Glide.with(this).load(mArticle.getImageURLString()).into(topImage);
+            titleText.setText(mArticle.getTitle());
+            bodyText.setText(mArticle.getDescription());
         }
         else{ //no article to display
             if(getActivity() != null) {
@@ -64,17 +59,5 @@ public class ArticleFragment extends Fragment implements IArticleView {
             }
         }
         return v;
-    }
-
-    //***IArticleView***//
-
-    @Override
-    public Context getViewContext() {
-        return getContext();
-    }
-
-    @Override
-    public String getResString(int id) {
-        return getString(id);
     }
 }

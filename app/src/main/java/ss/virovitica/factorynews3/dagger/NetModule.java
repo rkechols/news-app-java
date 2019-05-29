@@ -8,6 +8,6 @@ import ss.virovitica.factorynews3.net.ApiClient;
 class NetModule {
     @Provides
     ApiClient provideApiClient(){
-
+        return null; //TODO
     }
 }
