@@ -4,4 +4,5 @@ public interface IPagerPresenter {
     void getArticles();
     void showLoadingDialog();
     void hideLoadingDialog();
+    void finish();
 }

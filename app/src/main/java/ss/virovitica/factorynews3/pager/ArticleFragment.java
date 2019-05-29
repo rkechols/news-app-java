@@ -32,7 +32,7 @@ public class ArticleFragment extends Fragment {
         mDatabase = database;
     }
 
-    public void setArticle(int index) {
+    private void setArticle(int index) {
         mArticle = mDatabase.getArticles()[index];
     }
 

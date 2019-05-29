@@ -11,7 +11,7 @@ public class ArticlePagerAdapter extends FragmentStatePagerAdapter {
     private Article[] mArticles = new Article[0];
 
     //constructor
-    public ArticlePagerAdapter(FragmentManager fm){ //TODO
+    public ArticlePagerAdapter(FragmentManager fm){
         super(fm);
     }
 

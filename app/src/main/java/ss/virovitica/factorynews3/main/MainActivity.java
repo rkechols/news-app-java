@@ -23,11 +23,18 @@ public class MainActivity extends AppCompatActivity implements IMainView {
 
     //functions
 
-    @Inject
-    public void inject(IMainPresenter presenter, ArticleRecyclerAdapter adapter){
-        mAdapter = adapter;
+    /*@Inject
+    public void inject(IMainPresenter presenter, ArticleRecyclerAdapter adapter){ //TODO: dagger version
         mPresenter = presenter;
+        mAdapter = adapter;
         mArticlesRecyclerView.setAdapter(mAdapter);
+        mPresenter.startRefresh();
+    }*/
+
+    @Inject
+    public void inject(IMainPresenter presenter){ //TODO: non-dagger version
+        mPresenter = presenter;
+        mPresenter.startRefresh();
     }
 
     //***AppCompatActivity***//
@@ -39,13 +46,16 @@ public class MainActivity extends AppCompatActivity implements IMainView {
         //set up the RecyclerView
         mArticlesRecyclerView = findViewById(R.id.news_recyclerView);
         mArticlesRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        //TODO: non-dagger version
+        mAdapter = new ArticleRecyclerAdapter();
+        mArticlesRecyclerView.setAdapter(mAdapter);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         mIsVisible = true;
-        mPresenter.startRefresh();
     }
 
     @Override

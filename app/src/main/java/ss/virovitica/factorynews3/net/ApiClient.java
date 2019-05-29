@@ -15,9 +15,9 @@ import ss.virovitica.factorynews3.model.ArticlesStorage;
 public class ApiClient {
     //constants
     //private static final String NEWS_URL_STRING = "https://newsapi.org/v1/articles?source=bbc-news&sortBy=top&apiKey=6946d0c07a1c4555a4186bfcade76398";
-    private static final String BASE_URL = "https://newsapi.org/";
+    public static final long TIMEOUT_SECONDS = 10;
+    public static final String BASE_URL = "https://newsapi.org/";
     private static final String PATH = "v1/articles";
-    private static final long TIMEOUT_SECONDS = 10; //TODO
 
     private static final String SOURCE = "source";
     private static final String SORT_BY = "sortBy";

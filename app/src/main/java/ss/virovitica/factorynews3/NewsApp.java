@@ -8,6 +8,10 @@ import dagger.android.DispatchingAndroidInjector;
 import dagger.android.HasActivityInjector;
 import ss.virovitica.factorynews3.dagger.AppComponent;
 import ss.virovitica.factorynews3.dagger.AppModule;
+import ss.virovitica.factorynews3.dagger.DaggerAppComponent;
+import ss.virovitica.factorynews3.dagger.NetModule;
+import static ss.virovitica.factorynews3.net.ApiClient.BASE_URL;
+import static ss.virovitica.factorynews3.net.ApiClient.TIMEOUT_SECONDS;
 
 public class NewsApp extends Application implements HasActivityInjector {
     //members
@@ -23,7 +27,8 @@ public class NewsApp extends Application implements HasActivityInjector {
     public void onCreate() {
         super.onCreate();
         mAppComponent = DaggerAppComponent.builder()
-                .appModule(new AppModule(this))
+                .appModule(new AppModule(this)) //TODO: why is this deprecated?
+                .netModule(new NetModule(TIMEOUT_SECONDS, BASE_URL))
                 .build();
         mAppComponent.inject(this);
     }

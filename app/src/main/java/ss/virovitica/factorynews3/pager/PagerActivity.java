@@ -31,11 +31,16 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
 
     //functions
 
-    @Inject
-    public void inject(IPagerPresenter presenter, ArticlePagerAdapter adapter){
-        mAdapter = adapter;
+    /*@Inject
+    public void inject(IPagerPresenter presenter, ArticlePagerAdapter adapter){ //TODO: dagger version
         mPresenter = presenter;
+        mAdapter = adapter;
         mPager.setAdapter(mAdapter);
+    }*/
+
+    @Inject
+    public void inject(IPagerPresenter presenter){ //TODO: non-dagger version
+        mPresenter = presenter;
     }
 
     //***AppCompatActivity***//
@@ -53,6 +58,10 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pager);
         mPager = findViewById(R.id.article_pager);
+
+        //TODO: non-dagger version:
+        mAdapter = new ArticlePagerAdapter(getSupportFragmentManager());
+        mPager.setAdapter(mAdapter);
     }
 
     @Override
@@ -65,6 +74,12 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
     protected void onPause() {
         mIsVisible = false;
         super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        mPresenter.finish();
+        super.onDestroy();
     }
 
     @Override

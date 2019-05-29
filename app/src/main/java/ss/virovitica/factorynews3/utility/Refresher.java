@@ -43,12 +43,19 @@ public class Refresher {
         mRefresher.run();
     }
 
+    public void setMainPresenter(IMainPresenter mainPresenter){
+        mMainPresenter = mainPresenter;
+    }
+
+    public void setPagerPresenter(IPagerPresenter pagerPresenter){
+        mPagerPresenter = pagerPresenter;
+    }
+
     private void getArticles(){
         mMainPresenter.getArticles(); //refreshes the database and main
-        if(mPagerPresenter == null){
-            return;
+        if(mPagerPresenter != null){
+            mPagerPresenter.getArticles();
         }
-        mPagerPresenter.getArticles();
     }
 
     public void showLoadingDialog() {

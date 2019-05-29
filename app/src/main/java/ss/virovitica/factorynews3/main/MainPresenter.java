@@ -7,10 +7,10 @@ import ss.virovitica.factorynews3.utility.Refresher;
 
 public class MainPresenter implements IMainPresenter, Listener {
     //members
-    private IMainView mView;
-    private IMainInteractor mInteractor;
-    private IArticleDatabase mDatabase;
-    private Refresher mRefresher;
+    private final IMainView mView;
+    private final IMainInteractor mInteractor;
+    private final IArticleDatabase mDatabase;
+    private final Refresher mRefresher;
 
     //constructor
     @Inject
@@ -19,6 +19,7 @@ public class MainPresenter implements IMainPresenter, Listener {
         mInteractor = interactor;
         mDatabase = database;
         mRefresher = refresher;
+        mRefresher.setMainPresenter(this);
     }
 
     //functions
@@ -38,6 +39,7 @@ public class MainPresenter implements IMainPresenter, Listener {
     @Override
     public void unsubscribe() {
         mInteractor.unsubscribe();
+        mRefresher.setMainPresenter(null);
     }
 
     @Override
