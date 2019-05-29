@@ -1,6 +1,5 @@
 package ss.virovitica.factorynews3.adapter;
 
-import android.content.Context;
 import android.support.annotation.NonNull;
 import android.support.v7.widget.RecyclerView;
 import android.view.LayoutInflater;
@@ -15,12 +14,6 @@ import ss.virovitica.factorynews3.model.Article;
 public class ArticleRecyclerAdapter extends RecyclerView.Adapter<ArticleHolder> {
     //members
     private Article[] mArticles = new Article[0];
-    private final Context mContext;
-
-    //constructor
-    public ArticleRecyclerAdapter(Context context) {
-        mContext = context;
-    }
 
     //functions
     /**
@@ -41,7 +34,7 @@ public class ArticleRecyclerAdapter extends RecyclerView.Adapter<ArticleHolder> 
 
     @Override
     public void onBindViewHolder(@NonNull ArticleHolder itemHolder, int index) {
-        itemHolder.bind(index, mArticles[index], mContext);
+        itemHolder.bind(index, mArticles[index]);
     }
 
     @Override

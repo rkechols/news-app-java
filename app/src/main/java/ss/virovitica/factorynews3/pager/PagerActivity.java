@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.support.annotation.Nullable;
 import android.support.v4.view.ViewPager;
 import android.support.v7.app.AppCompatActivity;
+import javax.inject.Inject;
 import ss.virovitica.factorynews3.R;
 import ss.virovitica.factorynews3.adapter.ArticlePagerAdapter;
 import ss.virovitica.factorynews3.model.Article;
@@ -19,7 +20,7 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
     private static final String KEY_CURRENT_ARTICLE_INDEX = "ss.virovitica.factorynews3.pager.PagerActivity.KEY_CURRENT_ARTICLE_INDEX";
 
     //members
-    private IPagerPresenter mPresenter; //TODO
+    private IPagerPresenter mPresenter;
     private ArticlePagerAdapter mAdapter;
     private ViewPager mPager;
     private int mStartPageIndex = -1;
@@ -30,13 +31,17 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
 
     //functions
 
+    @Inject
+    public void inject(IPagerPresenter presenter, ArticlePagerAdapter adapter){
+        mAdapter = adapter;
+        mPresenter = presenter;
+        mPager.setAdapter(mAdapter);
+    }
+
     //***AppCompatActivity***//
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
-        mAdapter = new ArticlePagerAdapter(getSupportFragmentManager());
-        mPager = findViewById(R.id.article_pager);
-        mPager.setAdapter(mAdapter);
         //read the info from the intent of what article we want to show first
         Intent intent = getIntent();
         if(intent != null){
@@ -47,6 +52,19 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
         mPresenter.getArticles();
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pager);
+        mPager = findViewById(R.id.article_pager);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        mIsVisible = true;
+    }
+
+    @Override
+    protected void onPause() {
+        mIsVisible = false;
+        super.onPause();
     }
 
     @Override
@@ -68,6 +86,10 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
     public void setArticles(Article[] articles) {
         mAdapter.setArticles(articles);
         mAdapter.notifyDataSetChanged();
+        if(mIsNew) { //if the article was newly created from a click in the MainActivity, select the article clicked
+            mPager.setCurrentItem(mStartPageIndex);
+            mIsNew = false;
+        }
     }
 
     @Override
@@ -79,7 +101,7 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
     @Override
     public void showLoadingDialog() {
         if(mIsVisible) {
-            mProgressDialog = new ProgressDialog(this); //TODO
+            mProgressDialog = new ProgressDialog(this);
             mProgressDialog.setMessage(getString(R.string.loading_message));
             mProgressDialog.setIndeterminate(false);
             mProgressDialog.setCancelable(false);

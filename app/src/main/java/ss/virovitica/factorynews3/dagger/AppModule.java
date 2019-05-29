@@ -2,21 +2,28 @@ package ss.virovitica.factorynews3.dagger;
 
 import dagger.Module;
 import dagger.Provides;
+import ss.virovitica.factorynews3.NewsApp;
 
 @Module
-class AppModule {
+public class AppModule {
+    //members
+    private final NewsApp mNewsApp;
+
+    //constructor
+    public AppModule(NewsApp app){
+        mNewsApp = app;
+    }
+
+    @Provides
+    NewsApp provideNewsApp(){
+        return mNewsApp;
+    }
     @Provides
     MainModule provideMainModule(){
-        return null; //TODO
+        return new MainModule();
     }
     @Provides
     PagerModule providePagerModule(){
-        return null; //TODO
+        return new PagerModule();
     }
-
-    //appModule providea MainModule, PagerModule
-        //MainModule providea MainPresenter, IMainView, MainInteractor (koji poziva api, stavlja u Realm/Model)
-        //PagerModule providea PagerPresenter, IPagerView, PagerInteractor (koji dobije podatke/članke iz Realma/Modela)
-
-   //provideamo model za svaki activity
 }

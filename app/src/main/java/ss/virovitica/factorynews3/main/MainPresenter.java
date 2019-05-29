@@ -1,15 +1,25 @@
 package ss.virovitica.factorynews3.main;
 
+import javax.inject.Inject;
 import ss.virovitica.factorynews3.general.Listener;
 import ss.virovitica.factorynews3.model.IArticleDatabase;
 import ss.virovitica.factorynews3.utility.Refresher;
 
 public class MainPresenter implements IMainPresenter, Listener {
     //members
-    private IMainView mView; //TODO
-    private IMainInteractor mInteractor; //TODO
-    private IArticleDatabase mDatabase; //TODO
-    private Refresher mRefresher; //TODO
+    private IMainView mView;
+    private IMainInteractor mInteractor;
+    private IArticleDatabase mDatabase;
+    private Refresher mRefresher;
+
+    //constructor
+    @Inject
+    MainPresenter(IMainView view, IMainInteractor interactor, IArticleDatabase database, Refresher refresher){
+        mView = view;
+        mInteractor = interactor;
+        mDatabase = database;
+        mRefresher = refresher;
+    }
 
     //functions
 

@@ -2,9 +2,10 @@ package ss.virovitica.factorynews3.dagger;
 
 import javax.inject.Singleton;
 import dagger.Component;
+import ss.virovitica.factorynews3.NewsApp;
 
 @Singleton
-@Component(modules = {AppModule.class, NetModule.class}) //TODO: proučavaj Dagger Scopeovi
+@Component(modules = {AppModule.class, NetModule.class})
 public interface AppComponent {
-
+    void inject(NewsApp app);
 }

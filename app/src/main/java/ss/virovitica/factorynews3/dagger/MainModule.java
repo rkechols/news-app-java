@@ -2,27 +2,34 @@ package ss.virovitica.factorynews3.dagger;
 
 import dagger.Module;
 import dagger.Provides;
+import ss.virovitica.factorynews3.adapter.ArticleRecyclerAdapter;
 import ss.virovitica.factorynews3.main.IMainInteractor;
-import ss.virovitica.factorynews3.main.IMainModel;
 import ss.virovitica.factorynews3.main.IMainPresenter;
 import ss.virovitica.factorynews3.main.IMainView;
+import ss.virovitica.factorynews3.main.MainActivity;
+import ss.virovitica.factorynews3.main.MainInteractor;
+import ss.virovitica.factorynews3.main.MainPresenter;
 
 @Module
 class MainModule {
     @Provides
-    IMainView provideMainView(){
-        return null; //TODO
+    @PerActivity
+    IMainView provideView(MainActivity activity){
+        return activity;
     }
     @Provides
-    IMainPresenter provideMainPresenter(){
-        return null; //TODO
+    @PerActivity
+    IMainPresenter providePresenter(MainPresenter presenter){
+        return presenter;
     }
     @Provides
-    IMainInteractor provideMainInteractor(){
-        return null; //TODO
+    @PerActivity
+    IMainInteractor provideInteractor(MainInteractor presenter){
+        return presenter;
     }
     @Provides
-    IMainModel provideMainModel(){
-        return null; //TODO
+    @PerActivity
+    ArticleRecyclerAdapter provideAdapter(){
+        return new ArticleRecyclerAdapter();
     }
 }

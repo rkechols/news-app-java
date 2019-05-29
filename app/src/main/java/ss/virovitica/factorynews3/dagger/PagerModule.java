@@ -2,27 +2,34 @@ package ss.virovitica.factorynews3.dagger;
 
 import dagger.Module;
 import dagger.Provides;
+import ss.virovitica.factorynews3.adapter.ArticleRecyclerAdapter;
 import ss.virovitica.factorynews3.pager.IPagerInteractor;
-import ss.virovitica.factorynews3.pager.IPagerModel;
 import ss.virovitica.factorynews3.pager.IPagerPresenter;
 import ss.virovitica.factorynews3.pager.IPagerView;
+import ss.virovitica.factorynews3.pager.PagerActivity;
+import ss.virovitica.factorynews3.pager.PagerInteractor;
+import ss.virovitica.factorynews3.pager.PagerPresenter;
 
 @Module
-class PagerModule {
+public class PagerModule {
     @Provides
-    IPagerView providePagerView(){
-        return null; //TODO
+    @PerActivity
+    IPagerView provideView(PagerActivity activity){
+        return activity;
     }
     @Provides
-    IPagerPresenter providePagerPresenter(){
-        return null; //TODO
+    @PerActivity
+    IPagerPresenter providePresenter(PagerPresenter presenter){
+        return presenter;
     }
     @Provides
-    IPagerInteractor providePagerInteractor(){
-        return null; //TODO
+    @PerActivity
+    IPagerInteractor provideInteractor(PagerInteractor presenter){
+        return presenter;
     }
     @Provides
-    IPagerModel providePagerModel(){
-        return null; //TODO
+    @PerActivity
+    ArticleRecyclerAdapter provideAdapter(){
+        return new ArticleRecyclerAdapter();
     }
 }

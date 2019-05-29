@@ -14,14 +14,16 @@ import ss.virovitica.factorynews3.utility.Refresher;
 public class MainInteractor implements IMainInteractor {
     //members
     private CompositeDisposable mDisposable;
-    private final ApiClient mClient; //TODO
-    private IArticleDatabase mDatabase; //TODO
-    private Refresher mRefresher; //TODO
+    private final ApiClient mClient;
+    private final IArticleDatabase mDatabase;
+    private final Refresher mRefresher;
 
     //constructor
     @Inject
-    public MainInteractor(ApiClient client){
+    MainInteractor(ApiClient client, IArticleDatabase database, Refresher refresher){
         mClient = client;
+        mDatabase = database;
+        mRefresher = refresher;
     }
 
     //functions

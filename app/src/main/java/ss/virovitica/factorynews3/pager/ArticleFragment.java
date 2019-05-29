@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 import com.bumptech.glide.Glide;
+import javax.inject.Inject;
 import ss.virovitica.factorynews3.R;
 import ss.virovitica.factorynews3.model.Article;
 import ss.virovitica.factorynews3.model.IArticleDatabase;
@@ -22,9 +23,14 @@ import static ss.virovitica.factorynews3.utility.ErrorDialogFragment.ERROR_DIALO
 public class ArticleFragment extends Fragment {
     //members
     private Article mArticle;
-    private IArticleDatabase mDatabase; //TODO
+    private IArticleDatabase mDatabase;
 
     //functions
+
+    @Inject
+    public void inject(IArticleDatabase database){
+        mDatabase = database;
+    }
 
     public void setArticle(int index) {
         mArticle = mDatabase.getArticles()[index];
@@ -33,7 +39,7 @@ public class ArticleFragment extends Fragment {
     //***Fragment***///
 
     public static ArticleFragment newInstance(int index){
-        ArticleFragment newFragment = new ArticleFragment(); //TODO
+        ArticleFragment newFragment = new ArticleFragment();
         newFragment.setArticle(index);
         return newFragment;
     }
@@ -54,7 +60,7 @@ public class ArticleFragment extends Fragment {
         }
         else{ //no article to display
             if(getActivity() != null) {
-                ErrorDialogFragment errorDialog = new ErrorDialogFragment(); //TODO
+                ErrorDialogFragment errorDialog = new ErrorDialogFragment();
                 errorDialog.show(getActivity().getSupportFragmentManager(), ERROR_DIALOG);
             }
         }

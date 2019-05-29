@@ -13,9 +13,9 @@ public class Refresher {
 
     //members
     private boolean mIsRunning = false;
-    private IMainPresenter mMainPresenter; //TODO
+    private IMainPresenter mMainPresenter;
     private IPagerPresenter mPagerPresenter = null;
-    private Handler mHandler; //TODO
+    private Handler mHandler;
     private final Runnable mRefresher = new Runnable() {
         @Override
         public void run() {
@@ -27,7 +27,7 @@ public class Refresher {
 
     //constructor
     @Inject
-    public Refresher(IMainPresenter mainPresenter){
+    Refresher(IMainPresenter mainPresenter){
         mMainPresenter = mainPresenter;
     }
 

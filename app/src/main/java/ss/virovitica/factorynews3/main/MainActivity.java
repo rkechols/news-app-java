@@ -5,6 +5,7 @@ import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
+import javax.inject.Inject;
 import ss.virovitica.factorynews3.R;
 import ss.virovitica.factorynews3.adapter.ArticleRecyclerAdapter;
 import ss.virovitica.factorynews3.model.Article;
@@ -13,13 +14,21 @@ import static ss.virovitica.factorynews3.utility.ErrorDialogFragment.ERROR_DIALO
 
 public class MainActivity extends AppCompatActivity implements IMainView {
     //members
-    private ArticleRecyclerAdapter mAdapter; //TODO
-    private IMainPresenter mPresenter; //TODO
+    private IMainPresenter mPresenter;
+    private ArticleRecyclerAdapter mAdapter;
+    private RecyclerView mArticlesRecyclerView;
     private boolean mIsVisible;
     private ProgressDialog mProgressDialog;
     private boolean mDialogIsShown;
 
     //functions
+
+    @Inject
+    public void inject(IMainPresenter presenter, ArticleRecyclerAdapter adapter){
+        mAdapter = adapter;
+        mPresenter = presenter;
+        mArticlesRecyclerView.setAdapter(mAdapter);
+    }
 
     //***AppCompatActivity***//
 
@@ -28,10 +37,8 @@ public class MainActivity extends AppCompatActivity implements IMainView {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         //set up the RecyclerView
-        RecyclerView mArticlesRecyclerView = findViewById(R.id.news_recyclerView);
+        mArticlesRecyclerView = findViewById(R.id.news_recyclerView);
         mArticlesRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-        mAdapter = new ArticleRecyclerAdapter(MainActivity.this);
-        mArticlesRecyclerView.setAdapter(mAdapter);
     }
 
     @Override
@@ -70,7 +77,7 @@ public class MainActivity extends AppCompatActivity implements IMainView {
     @Override
     public void showLoadingDialog() {
         if(mIsVisible) {
-            mProgressDialog = new ProgressDialog(this); //TODO
+            mProgressDialog = new ProgressDialog(this);
             mProgressDialog.setMessage(getString(R.string.loading_message));
             mProgressDialog.setIndeterminate(false);
             mProgressDialog.setCancelable(false);

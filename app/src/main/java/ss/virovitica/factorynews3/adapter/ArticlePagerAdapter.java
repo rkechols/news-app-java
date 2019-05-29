@@ -10,7 +10,8 @@ public class ArticlePagerAdapter extends FragmentStatePagerAdapter {
     //members
     private Article[] mArticles = new Article[0];
 
-    public ArticlePagerAdapter(FragmentManager fm){
+    //constructor
+    public ArticlePagerAdapter(FragmentManager fm){ //TODO
         super(fm);
     }
 

@@ -35,11 +35,11 @@ public class ArticleHolder extends RecyclerView.ViewHolder implements View.OnCli
     }
 
     //functions
-    void bind(int index, Article article, Context context){
+    void bind(int index, Article article){
         mIndex = index;
-        mContext = context;
+        mContext = itemView.getContext();
         //set image
-        Glide.with(context).load(article.getImageURLString()).into(mImage);
+        Glide.with(mContext).load(article.getImageURLString()).into(mImage);
         //set text field
         mTitleText.setText(article.getTitle());
         mPreviewText.setText(article.getDescription());
