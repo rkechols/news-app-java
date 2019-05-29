@@ -1,9 +1,11 @@
 package ss.virovitica.factorynews3.model;
 
+import io.realm.RealmObject;
+
 /**
  * a data container that stores Articles and related data
  */
-public class ArticlesStorage {
+public class ArticlesStorage extends RealmObject {
     //members
     private String status;
     private String source;

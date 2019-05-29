@@ -1,8 +1,8 @@
 <component name="libraryTable">
   <library name="Gradle: com.android.support:localbroadcastmanager:28.0.0@aar">
     <CLASSES>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/f024411a7a549e5e540cd72fc8820b8b/jars/classes.jar!/" />
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/f024411a7a549e5e540cd72fc8820b8b/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/130a688b56721b252c59ef877c859e85/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/130a688b56721b252c59ef877c859e85/jars/classes.jar!/" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />

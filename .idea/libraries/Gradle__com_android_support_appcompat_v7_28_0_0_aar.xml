@@ -1,11 +1,11 @@
 <component name="libraryTable">
   <library name="Gradle: com.android.support:appcompat-v7:28.0.0@aar">
     <ANNOTATIONS>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/f66f625202ca88940f383a49f1422119/annotations.zip!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/3b4192e5a10ca5eada1b5cf39662e846/annotations.zip!/" />
     </ANNOTATIONS>
     <CLASSES>
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/f66f625202ca88940f383a49f1422119/res" />
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/f66f625202ca88940f383a49f1422119/jars/classes.jar!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/3b4192e5a10ca5eada1b5cf39662e846/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/3b4192e5a10ca5eada1b5cf39662e846/res" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />
