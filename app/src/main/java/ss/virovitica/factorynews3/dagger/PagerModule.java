@@ -27,9 +27,9 @@ class PagerModule {
     IPagerInteractor provideInteractor(PagerInteractor presenter){
         return presenter;
     }
-    @Provides
+    /*@Provides
     @PerActivity
     ArticlePagerAdapter provideAdapter(){
         return new ArticlePagerAdapter(null); //TODO
-    }
+    }*/
 }

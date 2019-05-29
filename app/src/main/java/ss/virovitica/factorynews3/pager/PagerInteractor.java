@@ -9,6 +9,6 @@ public class PagerInteractor implements IPagerInteractor {
 
     @Override
     public void getArticles(final Listener listener) {
-        listener.onSuccess(); //TODO
+        listener.onSuccess();
     }
 }
