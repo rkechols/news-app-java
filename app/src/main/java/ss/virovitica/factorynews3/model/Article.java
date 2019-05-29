@@ -9,13 +9,13 @@ import java.net.URL;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import io.realm.RealmModel;
+import io.realm.RealmObject;
 import ss.virovitica.factorynews3.utility.ArticleErrorException;
 
 /**
  * a data container that represents a single article
  */
-public class Article implements RealmModel {
+public class Article extends RealmObject {
     //members
     private String author;
     private String title;
