@@ -9,12 +9,14 @@ import ss.virovitica.factorynews3.general.Listener;
 import ss.virovitica.factorynews3.model.ArticlesStorage;
 import ss.virovitica.factorynews3.model.IArticleDatabase;
 import ss.virovitica.factorynews3.net.ApiClient;
+import ss.virovitica.factorynews3.utility.Refresher;
 
 public class MainInteractor implements IMainInteractor {
     //members
     private CompositeDisposable mDisposable;
     private final ApiClient mClient; //TODO
     private IArticleDatabase mDatabase; //TODO
+    private Refresher mRefresher; //TODO
 
     //constructor
     @Inject
@@ -29,7 +31,7 @@ public class MainInteractor implements IMainInteractor {
     @Override
     public void getArticles(final Listener listener) {
         mDisposable = new CompositeDisposable();
-        listener.showLoadingDialog();
+        mRefresher.showLoadingDialog();
         mDisposable.add(mClient.getAllArticles()
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
@@ -38,7 +40,7 @@ public class MainInteractor implements IMainInteractor {
                     public void onNext(ArticlesStorage articlesStorage) {
                         mDatabase.setArticles(articlesStorage.getArticles());
                         listener.onSuccess();
-                        listener.hideLoadingDialog();
+                        mRefresher.hideLoadingDialog();
                     }
                     @Override
                     public void onError(Throwable e) {

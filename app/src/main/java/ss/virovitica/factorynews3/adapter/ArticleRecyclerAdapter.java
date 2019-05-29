@@ -12,13 +12,13 @@ import ss.virovitica.factorynews3.model.Article;
 /**
  * an adapter for the RecyclerView which contains Article previews
  */
-public class ArticleListAdapter extends RecyclerView.Adapter<ArticleHolder> {
+public class ArticleRecyclerAdapter extends RecyclerView.Adapter<ArticleHolder> {
     //members
     private Article[] mArticles = new Article[0];
     private final Context mContext;
 
     //constructor
-    public ArticleListAdapter(Context context) {
+    public ArticleRecyclerAdapter(Context context) {
         mContext = context;
     }
 

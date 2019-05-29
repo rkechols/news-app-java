@@ -6,14 +6,14 @@ import android.os.Bundle;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import ss.virovitica.factorynews3.R;
-import ss.virovitica.factorynews3.adapter.ArticleListAdapter;
+import ss.virovitica.factorynews3.adapter.ArticleRecyclerAdapter;
 import ss.virovitica.factorynews3.model.Article;
 import ss.virovitica.factorynews3.utility.ErrorDialogFragment;
 import static ss.virovitica.factorynews3.utility.ErrorDialogFragment.ERROR_DIALOG;
 
 public class MainActivity extends AppCompatActivity implements IMainView {
     //members
-    private ArticleListAdapter mAdapter; //TODO
+    private ArticleRecyclerAdapter mAdapter; //TODO
     private IMainPresenter mPresenter; //TODO
     private boolean mIsVisible;
     private ProgressDialog mProgressDialog;
@@ -30,7 +30,7 @@ public class MainActivity extends AppCompatActivity implements IMainView {
         //set up the RecyclerView
         RecyclerView mArticlesRecyclerView = findViewById(R.id.news_recyclerView);
         mArticlesRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-        mAdapter = new ArticleListAdapter(MainActivity.this);
+        mAdapter = new ArticleRecyclerAdapter(MainActivity.this);
         mArticlesRecyclerView.setAdapter(mAdapter);
     }
 
@@ -38,7 +38,7 @@ public class MainActivity extends AppCompatActivity implements IMainView {
     protected void onResume() {
         super.onResume();
         mIsVisible = true;
-        mPresenter.getArticles();
+        mPresenter.startRefresh();
     }
 
     @Override

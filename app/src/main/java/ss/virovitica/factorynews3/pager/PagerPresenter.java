@@ -18,6 +18,16 @@ public class PagerPresenter implements IPagerPresenter, Listener {
         mInteractor.getArticles(this);
     }
 
+    @Override
+    public void showLoadingDialog() {
+        mView.showLoadingDialog();
+    }
+
+    @Override
+    public void hideLoadingDialog() {
+        mView.hideLoadingDialog();
+    }
+
     //***Listener***//
 
     @Override
@@ -28,15 +38,5 @@ public class PagerPresenter implements IPagerPresenter, Listener {
     @Override
     public void onError() {
         mView.showErrorDialog();
-    }
-
-    @Override
-    public void showLoadingDialog() {
-        mView.showLoadingDialog();
-    }
-
-    @Override
-    public void hideLoadingDialog() {
-        mView.hideLoadingDialog();
     }
 }

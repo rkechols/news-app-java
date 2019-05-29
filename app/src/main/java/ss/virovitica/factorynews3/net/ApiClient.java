@@ -65,7 +65,7 @@ public class ApiClient {
      */
     public Observable<ArticlesStorage> getAllArticles(){
         //build a client using retrofit, then get a Call object from it
-        return buildClient().getArticlesCall(SOURCE_VAL, SORT_BY_VAL, API_KEY_VAL);
+        return buildClient().getArticlesObservable(SOURCE_VAL, SORT_BY_VAL, API_KEY_VAL);
     }
 
     /**
@@ -73,6 +73,6 @@ public class ApiClient {
      */
     private interface NewsClient {
         @GET(PATH)
-        Observable<ArticlesStorage> getArticlesCall(@Query(SOURCE) String source, @Query(SORT_BY) String sortBy, @Query(API_KEY) String apiKey);
+        Observable<ArticlesStorage> getArticlesObservable(@Query(SOURCE) String source, @Query(SORT_BY) String sortBy, @Query(API_KEY) String apiKey);
     }
 }
