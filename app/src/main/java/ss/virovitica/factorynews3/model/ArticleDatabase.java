@@ -8,8 +8,7 @@ import io.realm.RealmResults;
 @Singleton
 public class ArticleDatabase implements IArticleDatabase {
     //members
-    private Realm mRealm = Realm.getDefaultInstance();
-    private ArticlesStorage mArticles;
+    private Realm mRealm;
 
     @Inject
     ArticleDatabase(){}
@@ -20,19 +19,22 @@ public class ArticleDatabase implements IArticleDatabase {
 
     @Override
     public Article[] getArticles() {
-        /*final RealmResults<ArticlesStorage> result = mRealm.where(ArticlesStorage.class).findAll();
+        mRealm = Realm.getDefaultInstance();
+        final RealmResults<ArticlesStorage> result = mRealm.where(ArticlesStorage.class).findAll();
         ArticlesStorage storage = result.first();
+        mRealm.close();
         if(storage == null){
             return new Article[0];
         }
-        return storage.getArticles();*/ //TODO
-        return mArticles.getArticles();
+        return storage.getArticles();
     }
 
     @Override
     public void setArticles(ArticlesStorage articles) {
-        //TRANSACTION
-        //mRealm.copyToRealm(articles); //TODO
-        mArticles = articles;
+        mRealm = Realm.getDefaultInstance();
+        mRealm.beginTransaction();
+        mRealm.insert(articles);
+        mRealm.commitTransaction();
+        mRealm.close();
     }
 }
