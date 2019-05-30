@@ -42,11 +42,11 @@ public class MainActivity extends AppCompatActivity implements IMainView {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        //set up the RecyclerView
         mArticlesRecyclerView = findViewById(R.id.news_recyclerView);
         mArticlesRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+        //dagger injection
         NewsApp.getComponent().inject(this);
-        //set up the RecyclerView
-
 
         //TODO: non-dagger version
         /*mAdapter = new ArticleRecyclerAdapter();

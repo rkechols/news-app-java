@@ -3,7 +3,6 @@ package ss.virovitica.factorynews3;
 import android.app.Activity;
 import android.app.Application;
 import javax.inject.Inject;
-import javax.inject.Singleton;
 import dagger.android.AndroidInjector;
 import dagger.android.DispatchingAndroidInjector;
 import dagger.android.HasActivityInjector;
@@ -14,7 +13,6 @@ import ss.virovitica.factorynews3.dagger.NetModule;
 import static ss.virovitica.factorynews3.net.ApiClient.BASE_URL;
 import static ss.virovitica.factorynews3.net.ApiClient.TIMEOUT_SECONDS;
 
-@Singleton
 public class NewsApp extends Application implements HasActivityInjector {
     //members
     private static AppComponent mAppComponent;

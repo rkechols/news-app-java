@@ -1,11 +1,9 @@
 package ss.virovitica.factorynews3.model;
 
 import javax.inject.Inject;
-import javax.inject.Singleton;
 import io.realm.Realm;
 import io.realm.RealmResults;
 
-@Singleton
 public class ArticleDatabase implements IArticleDatabase {
     //members
     private final Realm mRealm;

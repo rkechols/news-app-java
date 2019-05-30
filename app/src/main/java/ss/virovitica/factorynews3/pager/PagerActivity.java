@@ -51,6 +51,7 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pager);
         mPager = findViewById(R.id.article_pager);
+        //dagger injection
         NewsApp.getComponent().inject(this);
 
         //TODO: non-dagger version:
