@@ -40,6 +40,7 @@ public class MainPresenter implements IMainPresenter, Listener {
     public void unsubscribe() {
         mInteractor.unsubscribe();
         mRefresher.setMainPresenter(null);
+        mDatabase.close();
     }
 
     @Override

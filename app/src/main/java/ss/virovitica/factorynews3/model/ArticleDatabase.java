@@ -1,5 +1,6 @@
 package ss.virovitica.factorynews3.model;
 
+import org.jetbrains.annotations.NotNull;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import io.realm.Realm;
@@ -8,7 +9,7 @@ import io.realm.RealmResults;
 @Singleton
 public class ArticleDatabase implements IArticleDatabase {
     //members
-    private Realm mRealm;
+    private Realm mRealm = Realm.getDefaultInstance(); //open the first instance
 
     @Inject
     ArticleDatabase(){}
@@ -30,11 +31,20 @@ public class ArticleDatabase implements IArticleDatabase {
     }
 
     @Override
-    public void setArticles(ArticlesStorage articles) {
+    public void setArticles(final ArticlesStorage articles) {
         mRealm = Realm.getDefaultInstance();
-        mRealm.beginTransaction();
-        mRealm.insert(articles);
-        mRealm.commitTransaction();
+        mRealm.executeTransaction(new Realm.Transaction() {
+            @Override
+            public void execute(@NotNull Realm realm) {
+                realm.deleteAll();
+                realm.insert(articles);
+            }
+        });
         mRealm.close();
+    }
+
+    @Override
+    public void close() {
+        mRealm.close(); //close the first instance
     }
 }
