@@ -8,6 +8,7 @@ import android.support.annotation.Nullable;
 import android.support.v4.view.ViewPager;
 import android.support.v7.app.AppCompatActivity;
 import javax.inject.Inject;
+import ss.virovitica.factorynews3.NewsApp;
 import ss.virovitica.factorynews3.R;
 import ss.virovitica.factorynews3.adapter.ArticlePagerAdapter;
 import ss.virovitica.factorynews3.model.Article;
@@ -32,14 +33,14 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
     //functions
 
     /*@Inject
-    public void inject(IPagerPresenter presenter, ArticlePagerAdapter adapter){ //TODO: dagger version
+    public void useDagger(IPagerPresenter presenter, ArticlePagerAdapter adapter){ //TODO: dagger version
         mPresenter = presenter;
         mAdapter = adapter;
         mPager.setAdapter(mAdapter);
     }*/
 
     @Inject
-    public void inject(IPagerPresenter presenter){ //TODO: non-dagger version
+    public void useDagger(IPagerPresenter presenter){ //TODO: non-dagger version
         mPresenter = presenter;
     }
 
@@ -47,6 +48,15 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_pager);
+        mPager = findViewById(R.id.article_pager);
+        NewsApp.getComponent().inject(this);
+
+        //TODO: non-dagger version:
+        mAdapter = new ArticlePagerAdapter(getSupportFragmentManager());
+        mPager.setAdapter(mAdapter);
+
         //read the info from the intent of what article we want to show first
         Intent intent = getIntent();
         if(intent != null){
@@ -55,13 +65,6 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
         }
         mIsNew = true;
         mPresenter.getArticles();
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_pager);
-        mPager = findViewById(R.id.article_pager);
-
-        //TODO: non-dagger version:
-        mAdapter = new ArticlePagerAdapter(getSupportFragmentManager());
-        mPager.setAdapter(mAdapter);
     }
 
     @Override

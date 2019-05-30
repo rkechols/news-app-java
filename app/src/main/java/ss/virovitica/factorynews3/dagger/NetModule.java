@@ -1,6 +1,7 @@
 package ss.virovitica.factorynews3.dagger;
 
 import java.util.concurrent.TimeUnit;
+import javax.inject.Singleton;
 import dagger.Module;
 import dagger.Provides;
 import io.realm.Realm;
@@ -25,19 +26,19 @@ public class NetModule {
 
     //functions
 
-    @Provides
+    @Provides @Singleton
     HttpLoggingInterceptor provideInterceptor(){
         HttpLoggingInterceptor interceptor = new HttpLoggingInterceptor();
         interceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
         return interceptor;
     }
-    @Provides
+    @Provides @Singleton
     OkHttpClient provideOkClient(HttpLoggingInterceptor interceptor){
         return new OkHttpClient.Builder().addInterceptor(interceptor)
                 .readTimeout(mTimeoutSeconds, TimeUnit.SECONDS).connectTimeout(mTimeoutSeconds, TimeUnit.SECONDS)
                 .build();
     }
-    @Provides
+    @Provides @Singleton
     Retrofit provideRetrofit(OkHttpClient okHttpClient){
         return new Retrofit.Builder()
                 .baseUrl(mBaseUrl)
@@ -45,7 +46,7 @@ public class NetModule {
                 .client(okHttpClient)
                 .addConverterFactory(GsonConverterFactory.create()).build(); //uses Gson to interpret the response
     }
-    @Provides
+    @Provides @Singleton
     Realm provideRealm(NewsApp app){
         Realm.init(app);
         return Realm.getDefaultInstance();

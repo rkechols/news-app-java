@@ -1,5 +1,6 @@
 package ss.virovitica.factorynews3.dagger;
 
+import javax.inject.Singleton;
 import dagger.Module;
 import dagger.Provides;
 import ss.virovitica.factorynews3.NewsApp;
@@ -14,15 +15,15 @@ public class AppModule {
         mNewsApp = app;
     }
 
-    @Provides
+    @Provides @Singleton
     NewsApp provideNewsApp(){
         return mNewsApp;
     }
-    @Provides
+    @Provides @Singleton
     MainModule provideMainModule(){
         return new MainModule();
     }
-    @Provides
+    @Provides @Singleton
     PagerModule providePagerModule(){
         return new PagerModule();
     }

@@ -12,23 +12,19 @@ import ss.virovitica.factorynews3.main.MainPresenter;
 
 @Module
 class MainModule {
-    @Provides
-    @PerActivity
+    @Provides @PerActivity
     IMainView provideView(MainActivity activity){
         return activity;
     }
-    @Provides
-    @PerActivity
+    @Provides @PerActivity
     IMainPresenter providePresenter(MainPresenter presenter){
         return presenter;
     }
-    @Provides
-    @PerActivity
+    @Provides @PerActivity
     IMainInteractor provideInteractor(MainInteractor presenter){
         return presenter;
     }
-    @Provides
-    @PerActivity
+    @Provides @PerActivity
     ArticleRecyclerAdapter provideAdapter(){
         return new ArticleRecyclerAdapter();
     }

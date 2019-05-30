@@ -6,4 +6,4 @@ import javax.inject.Scope;
 
 @Scope
 @Retention(RetentionPolicy.RUNTIME)
-@interface PerActivity{}
+public @interface PerActivity{}

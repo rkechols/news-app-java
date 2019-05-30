@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import javax.inject.Inject;
+import ss.virovitica.factorynews3.NewsApp;
 import ss.virovitica.factorynews3.R;
 import ss.virovitica.factorynews3.adapter.ArticleRecyclerAdapter;
 import ss.virovitica.factorynews3.model.Article;
@@ -23,19 +24,17 @@ public class MainActivity extends AppCompatActivity implements IMainView {
 
     //functions
 
-    /*@Inject
-    public void inject(IMainPresenter presenter, ArticleRecyclerAdapter adapter){ //TODO: dagger version
+    @Inject
+    public void useDagger(IMainPresenter presenter, ArticleRecyclerAdapter adapter){ //TODO: dagger version
         mPresenter = presenter;
         mAdapter = adapter;
         mArticlesRecyclerView.setAdapter(mAdapter);
-        mPresenter.startRefresh();
-    }*/
-
-    @Inject
-    public void inject(IMainPresenter presenter){ //TODO: non-dagger version
-        mPresenter = presenter;
-        mPresenter.startRefresh();
     }
+
+    /*@Inject
+    public void useDagger(IMainPresenter presenter){ //TODO: non-dagger version
+        mPresenter = presenter;
+    }*/
 
     //***AppCompatActivity***//
 
@@ -43,19 +42,22 @@ public class MainActivity extends AppCompatActivity implements IMainView {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        //set up the RecyclerView
         mArticlesRecyclerView = findViewById(R.id.news_recyclerView);
         mArticlesRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+        NewsApp.getComponent().inject(this);
+        //set up the RecyclerView
+
 
         //TODO: non-dagger version
-        mAdapter = new ArticleRecyclerAdapter();
-        mArticlesRecyclerView.setAdapter(mAdapter);
+        /*mAdapter = new ArticleRecyclerAdapter();
+        mArticlesRecyclerView.setAdapter(mAdapter);*/
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         mIsVisible = true;
+        mPresenter.startRefresh();
     }
 
     @Override
