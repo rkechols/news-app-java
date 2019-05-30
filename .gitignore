@@ -1,6 +1,5 @@
 app.iml
 .idea/workspace.xml
-*.gradle/*
-local.properties
+.gradle/*
 /build
 .externalNativeBuild
