@@ -7,12 +7,12 @@ import android.os.Bundle;
 import android.support.annotation.Nullable;
 import android.support.v4.view.ViewPager;
 import android.support.v7.app.AppCompatActivity;
+import android.view.MenuItem;
 import javax.inject.Inject;
-
 import dagger.android.AndroidInjection;
-import ss.virovitica.factorynews3.NewsApp;
 import ss.virovitica.factorynews3.R;
 import ss.virovitica.factorynews3.adapter.ArticlePagerAdapter;
+import ss.virovitica.factorynews3.main.MainActivity;
 import ss.virovitica.factorynews3.model.Article;
 import ss.virovitica.factorynews3.utility.ErrorDialogFragment;
 import static ss.virovitica.factorynews3.utility.ErrorDialogFragment.ERROR_DIALOG;
@@ -73,6 +73,14 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
     protected void onResume() {
         super.onResume();
         mIsVisible = true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if(item.getItemId() == android.R.id.home){
+            startActivity(MainActivity.newIntent(this));
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     @Override

@@ -4,6 +4,9 @@ import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.annotation.Nullable;
 import android.support.v4.app.Fragment;
+import android.support.v7.app.ActionBar;
+import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.Toolbar;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,6 +14,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import com.bumptech.glide.Glide;
 import javax.inject.Inject;
+import dagger.android.support.AndroidSupportInjection;
 import ss.virovitica.factorynews3.R;
 import ss.virovitica.factorynews3.model.Article;
 import ss.virovitica.factorynews3.model.IArticleDatabase;
@@ -24,6 +28,7 @@ public class ArticleFragment extends Fragment {
     //members
     private Article mArticle;
     private IArticleDatabase mDatabase;
+    private int mIndex;
 
     //functions
 
@@ -33,7 +38,7 @@ public class ArticleFragment extends Fragment {
     }
 
     private void setArticle(int index) {
-        mArticle = mDatabase.getArticles()[index];
+        mIndex = index;
     }
 
     //***Fragment***///
@@ -42,6 +47,13 @@ public class ArticleFragment extends Fragment {
         ArticleFragment newFragment = new ArticleFragment();
         newFragment.setArticle(index);
         return newFragment;
+    }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        AndroidSupportInjection.inject(this);
+        mArticle = mDatabase.getArticles()[mIndex];
+        super.onCreate(savedInstanceState);
     }
 
     @Nullable
@@ -57,6 +69,13 @@ public class ArticleFragment extends Fragment {
             Glide.with(this).load(mArticle.getImageURLString()).into(topImage);
             titleText.setText(mArticle.getTitle());
             bodyText.setText(mArticle.getDescription());
+            //set up the toolbar
+            Toolbar toolBar = getActivity().findViewById(R.id.main_toolbar);
+            AppCompatActivity parentActivity = (AppCompatActivity) getActivity();
+            parentActivity.setSupportActionBar(toolBar);
+            ActionBar ab = parentActivity.getSupportActionBar();
+            ab.setTitle(mArticle.getTitle());
+            ab.setDisplayHomeAsUpEnabled(true);
         }
         else{ //no article to display
             if(getActivity() != null) {

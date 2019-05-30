@@ -1,6 +1,8 @@
 package ss.virovitica.factorynews3.main;
 
 import android.app.ProgressDialog;
+import android.content.Context;
+import android.content.Intent;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.support.v7.widget.LinearLayoutManager;
@@ -17,7 +19,6 @@ public class MainActivity extends AppCompatActivity implements IMainView {
     //members
     private IMainPresenter mPresenter;
     private ArticleRecyclerAdapter mAdapter;
-    private RecyclerView mArticlesRecyclerView;
     private boolean mIsVisible;
     private ProgressDialog mProgressDialog;
     private boolean mDialogIsShown;
@@ -27,15 +28,10 @@ public class MainActivity extends AppCompatActivity implements IMainView {
     //@Inject MainPresenter presenter;
 
     @Inject
-    public void useDagger(IMainPresenter presenter, ArticleRecyclerAdapter adapter){ //TODO: dagger version
+    public void useDagger(IMainPresenter presenter, ArticleRecyclerAdapter adapter){
         mPresenter = presenter;
         mAdapter = adapter;
     }
-
-    /*@Inject
-    public void useDagger(IMainPresenter presenter){ //TODO: non-dagger version
-        mPresenter = presenter;
-    }*/
 
     //***AppCompatActivity***//
 
@@ -45,13 +41,9 @@ public class MainActivity extends AppCompatActivity implements IMainView {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         //set up the RecyclerView
-        mArticlesRecyclerView = findViewById(R.id.news_recyclerView);
-        mArticlesRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-        mArticlesRecyclerView.setAdapter(mAdapter);
-
-        //TODO: non-dagger version
-        /*mAdapter = new ArticleRecyclerAdapter();
-        mArticlesRecyclerView.setAdapter(mAdapter);*/
+        RecyclerView articlesRecyclerView = findViewById(R.id.news_recyclerView);
+        articlesRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+        articlesRecyclerView.setAdapter(mAdapter);
     }
 
     @Override
@@ -71,6 +63,12 @@ public class MainActivity extends AppCompatActivity implements IMainView {
     protected void onDestroy() {
         mPresenter.unsubscribe(); //take care of memory leaks
         super.onDestroy();
+    }
+
+    public static Intent newIntent(Context context){
+        Intent intent = new Intent(context, MainActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        return intent;
     }
 
     //***IMainView***//
