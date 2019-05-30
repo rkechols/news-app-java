@@ -13,17 +13,11 @@ import ss.virovitica.factorynews3.pager.PagerPresenter;
 @Module
 class PagerModule {
     @Provides @PerActivity
-    IPagerView provideView(PagerActivity activity){
-        return activity;
-    }
+    IPagerView provideView(PagerActivity activity){return activity;}
     @Provides @PerActivity
-    IPagerPresenter providePresenter(PagerPresenter presenter){
-        return presenter;
-    }
+    IPagerPresenter providePresenter(PagerPresenter presenter){return presenter;}
     @Provides @PerActivity
-    IPagerInteractor provideInteractor(PagerInteractor presenter){
-        return presenter;
-    }
+    IPagerInteractor provideInteractor(PagerInteractor presenter){return presenter;}
     /*@Provides @PerActivity
     ArticlePagerAdapter provideAdapter(){
         return new ArticlePagerAdapter(null); //TODO

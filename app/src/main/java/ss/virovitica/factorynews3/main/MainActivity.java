@@ -6,7 +6,7 @@ import android.os.Bundle;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import javax.inject.Inject;
-import ss.virovitica.factorynews3.NewsApp;
+import dagger.android.AndroidInjection;
 import ss.virovitica.factorynews3.R;
 import ss.virovitica.factorynews3.adapter.ArticleRecyclerAdapter;
 import ss.virovitica.factorynews3.model.Article;
@@ -24,11 +24,12 @@ public class MainActivity extends AppCompatActivity implements IMainView {
 
     //functions
 
+    //@Inject MainPresenter presenter;
+
     @Inject
     public void useDagger(IMainPresenter presenter, ArticleRecyclerAdapter adapter){ //TODO: dagger version
         mPresenter = presenter;
         mAdapter = adapter;
-        mArticlesRecyclerView.setAdapter(mAdapter);
     }
 
     /*@Inject
@@ -40,13 +41,13 @@ public class MainActivity extends AppCompatActivity implements IMainView {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        AndroidInjection.inject(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         //set up the RecyclerView
         mArticlesRecyclerView = findViewById(R.id.news_recyclerView);
         mArticlesRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-        //dagger injection
-        NewsApp.getComponent().inject(this);
+        mArticlesRecyclerView.setAdapter(mAdapter);
 
         //TODO: non-dagger version
         /*mAdapter = new ArticleRecyclerAdapter();

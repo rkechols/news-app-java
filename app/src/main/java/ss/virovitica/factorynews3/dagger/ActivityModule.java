@@ -6,11 +6,11 @@ import ss.virovitica.factorynews3.main.MainActivity;
 import ss.virovitica.factorynews3.pager.PagerActivity;
 
 @Module
-public abstract class ActivityModule {
+abstract class ActivityModule {
     @PerActivity
     @ContributesAndroidInjector(modules = MainModule.class)
     abstract MainActivity contributeMainActivity();
     @PerActivity
-    @ContributesAndroidInjector(modules = MainModule.class)
+    @ContributesAndroidInjector(modules = PagerModule.class)
     abstract PagerActivity contributePagerActivity();
 }

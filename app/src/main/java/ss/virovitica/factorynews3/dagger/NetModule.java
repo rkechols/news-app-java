@@ -25,19 +25,19 @@ public class NetModule {
 
     //functions
 
-    @Provides @PerActivity
+    @Provides
     HttpLoggingInterceptor provideInterceptor(){
         HttpLoggingInterceptor interceptor = new HttpLoggingInterceptor();
         interceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
         return interceptor;
     }
-    @Provides @PerActivity
+    @Provides
     OkHttpClient provideOkClient(HttpLoggingInterceptor interceptor){
         return new OkHttpClient.Builder().addInterceptor(interceptor)
                 .readTimeout(mTimeoutSeconds, TimeUnit.SECONDS).connectTimeout(mTimeoutSeconds, TimeUnit.SECONDS)
                 .build();
     }
-    @Provides @PerActivity
+    @Provides
     Retrofit provideRetrofit(OkHttpClient okHttpClient){
         return new Retrofit.Builder()
                 .baseUrl(mBaseUrl)
@@ -45,7 +45,7 @@ public class NetModule {
                 .client(okHttpClient)
                 .addConverterFactory(GsonConverterFactory.create()).build(); //uses Gson to interpret the response
     }
-    @Provides @PerActivity
+    @Provides
     Realm provideRealm(NewsApp app){
         Realm.init(app);
         return Realm.getDefaultInstance();

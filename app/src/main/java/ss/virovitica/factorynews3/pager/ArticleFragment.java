@@ -28,7 +28,7 @@ public class ArticleFragment extends Fragment {
     //functions
 
     @Inject
-    public void inject(IArticleDatabase database){
+    public void useDagger(IArticleDatabase database){
         mDatabase = database;
     }
 

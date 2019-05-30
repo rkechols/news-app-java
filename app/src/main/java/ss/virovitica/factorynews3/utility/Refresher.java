@@ -2,9 +2,11 @@ package ss.virovitica.factorynews3.utility;
 
 import android.os.Handler;
 import javax.inject.Inject;
+import ss.virovitica.factorynews3.dagger.PerActivity;
 import ss.virovitica.factorynews3.main.IMainPresenter;
 import ss.virovitica.factorynews3.pager.IPagerPresenter;
 
+@PerActivity
 public class Refresher {
     //constants
     private static final int REFRESH_RATE_MS = 1000*60*5;
@@ -25,9 +27,7 @@ public class Refresher {
 
     //constructor
     @Inject
-    Refresher(IMainPresenter mainPresenter){
-        mMainPresenter = mainPresenter;
-    }
+    Refresher(){}
 
     //functions
 

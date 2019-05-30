@@ -8,6 +8,8 @@ import android.support.annotation.Nullable;
 import android.support.v4.view.ViewPager;
 import android.support.v7.app.AppCompatActivity;
 import javax.inject.Inject;
+
+import dagger.android.AndroidInjection;
 import ss.virovitica.factorynews3.NewsApp;
 import ss.virovitica.factorynews3.R;
 import ss.virovitica.factorynews3.adapter.ArticlePagerAdapter;
@@ -48,11 +50,10 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        AndroidInjection.inject(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pager);
         mPager = findViewById(R.id.article_pager);
-        //dagger injection
-        NewsApp.getComponent().inject(this);
 
         //TODO: non-dagger version:
         mAdapter = new ArticlePagerAdapter(getSupportFragmentManager());
