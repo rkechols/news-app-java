@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.support.annotation.Nullable;
 import android.support.v4.view.ViewPager;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.Toolbar;
 import android.view.MenuItem;
 import javax.inject.Inject;
 import dagger.android.AndroidInjection;
@@ -53,7 +54,22 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
         AndroidInjection.inject(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pager);
+        //set up the toolbar
+        Toolbar toolBar = findViewById(R.id.main_toolbar);
+        setSupportActionBar(toolBar);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        //set up the pager
         mPager = findViewById(R.id.article_pager);
+        mPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
+            @Override
+            public void onPageScrollStateChanged(int i){}
+            @Override
+            public void onPageScrolled(int i, float v, int i1){}
+            @Override
+            public void onPageSelected(int i) {
+                mPresenter.setTitle(i);
+            }
+        });
 
         //TODO: non-dagger version:
         mAdapter = new ArticlePagerAdapter(getSupportFragmentManager());
@@ -118,6 +134,11 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
             mPager.setCurrentItem(mStartPageIndex);
             mIsNew = false;
         }
+    }
+
+    @Override
+    public void setTitle(String title) {
+        getSupportActionBar().setTitle(title);
     }
 
     @Override

@@ -32,6 +32,11 @@ public class PagerPresenter implements IPagerPresenter, Listener {
     }
 
     @Override
+    public void setTitle(int index) {
+        mView.setTitle(mDatabase.getArticles()[index].getTitle());
+    }
+
+    @Override
     public void showLoadingDialog() {
         mView.showLoadingDialog();
     }

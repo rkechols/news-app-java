@@ -69,13 +69,7 @@ public class ArticleFragment extends Fragment {
             Glide.with(this).load(mArticle.getImageURLString()).into(topImage);
             titleText.setText(mArticle.getTitle());
             bodyText.setText(mArticle.getDescription());
-            //set up the toolbar
-            Toolbar toolBar = getActivity().findViewById(R.id.main_toolbar);
-            AppCompatActivity parentActivity = (AppCompatActivity) getActivity();
-            parentActivity.setSupportActionBar(toolBar);
-            ActionBar ab = parentActivity.getSupportActionBar();
-            ab.setTitle(mArticle.getTitle());
-            ab.setDisplayHomeAsUpEnabled(true);
+            //TODO: where it was before
         }
         else{ //no article to display
             if(getActivity() != null) {

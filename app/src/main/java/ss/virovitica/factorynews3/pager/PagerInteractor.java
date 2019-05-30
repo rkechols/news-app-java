@@ -16,4 +16,9 @@ public class PagerInteractor implements IPagerInteractor {
     public void getArticles(final Listener listener) {
         listener.onSuccess();
     }
+
+    @Override
+    public void getTitle(IPagerPresenter presenter) {
+
+    }
 }
