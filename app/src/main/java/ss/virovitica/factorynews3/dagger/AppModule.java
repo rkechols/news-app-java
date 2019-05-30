@@ -1,7 +1,6 @@
 package ss.virovitica.factorynews3.dagger;
 
 import javax.inject.Singleton;
-
 import dagger.Module;
 import dagger.Provides;
 import ss.virovitica.factorynews3.NewsApp;

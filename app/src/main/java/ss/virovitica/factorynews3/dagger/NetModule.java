@@ -1,18 +1,14 @@
 package ss.virovitica.factorynews3.dagger;
 
 import java.util.concurrent.TimeUnit;
-
 import javax.inject.Singleton;
-
 import dagger.Module;
 import dagger.Provides;
-import io.realm.Realm;
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory;
 import retrofit2.converter.gson.GsonConverterFactory;
-import ss.virovitica.factorynews3.NewsApp;
 
 @Module
 public class NetModule {
@@ -47,10 +43,5 @@ public class NetModule {
                 .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
                 .client(okHttpClient)
                 .addConverterFactory(GsonConverterFactory.create()).build(); //uses Gson to interpret the response
-    }
-    @Provides @Singleton
-    Realm provideRealm(NewsApp app){
-        Realm.init(app);
-        return Realm.getDefaultInstance();
     }
 }

@@ -8,13 +8,11 @@ import io.realm.RealmResults;
 @Singleton
 public class ArticleDatabase implements IArticleDatabase {
     //members
-    private final Realm mRealm;
+    private Realm mRealm = Realm.getDefaultInstance();
     private ArticlesStorage mArticles;
 
     @Inject
-    ArticleDatabase(Realm realm){
-        mRealm = realm;
-    }
+    ArticleDatabase(){}
 
     //functions
 
@@ -33,6 +31,7 @@ public class ArticleDatabase implements IArticleDatabase {
 
     @Override
     public void setArticles(ArticlesStorage articles) {
+        //TRANSACTION
         //mRealm.copyToRealm(articles); //TODO
         mArticles = articles;
     }

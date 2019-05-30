@@ -19,7 +19,5 @@ class MainModule {
     @Provides @PerActivity
     IMainInteractor provideInteractor(MainInteractor presenter){return presenter;}
     @Provides @PerActivity
-    ArticleRecyclerAdapter provideAdapter(){
-        return new ArticleRecyclerAdapter();
-    }
+    ArticleRecyclerAdapter provideAdapter(){return new ArticleRecyclerAdapter();}
 }

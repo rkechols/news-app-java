@@ -57,7 +57,9 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
         //set up the toolbar
         Toolbar toolBar = findViewById(R.id.main_toolbar);
         setSupportActionBar(toolBar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        if(getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
         //set up the pager
         mPager = findViewById(R.id.article_pager);
         mPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
@@ -138,7 +140,9 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
 
     @Override
     public void setTitle(String title) {
-        getSupportActionBar().setTitle(title);
+        if(getSupportActionBar() != null) {
+            getSupportActionBar().setTitle(title);
+        }
     }
 
     @Override

@@ -2,7 +2,6 @@ package ss.virovitica.factorynews3.dagger;
 
 import dagger.Module;
 import dagger.Provides;
-import ss.virovitica.factorynews3.adapter.ArticlePagerAdapter;
 import ss.virovitica.factorynews3.pager.IPagerInteractor;
 import ss.virovitica.factorynews3.pager.IPagerPresenter;
 import ss.virovitica.factorynews3.pager.IPagerView;
