@@ -45,6 +45,4 @@ dependencies {
     implementation 'com.google.dagger:dagger-android-support:2.16'
     annotationProcessor 'com.google.dagger:dagger-android-processor:2.16'
     annotationProcessor 'com.google.dagger:dagger-compiler:2.16'
-    //realm
-    //classpath "io.realm:realm-gradle-plugin:5.11.0"
 }

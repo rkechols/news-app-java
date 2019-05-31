@@ -1,6 +1,8 @@
 package ss.virovitica.factorynews3.net;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
+
 import io.reactivex.Observable;
 import retrofit2.Retrofit;
 import retrofit2.http.GET;
@@ -10,6 +12,7 @@ import ss.virovitica.factorynews3.model.ArticlesStorage;
 /**
  * singleton class used to handle http communications
  */
+@Singleton
 public class ApiClient {
     //constants
     //private static final String NEWS_URL_STRING = "https://newsapi.org/v1/articles?source=bbc-news&sortBy=top&apiKey=6946d0c07a1c4555a4186bfcade76398";

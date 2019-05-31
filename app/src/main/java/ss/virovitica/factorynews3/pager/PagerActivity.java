@@ -35,13 +35,6 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
 
     //functions
 
-    /*@Inject
-    public void useDagger(IPagerPresenter presenter, ArticlePagerAdapter adapter){ //TODO: dagger version
-        mPresenter = presenter;
-        mAdapter = adapter;
-        mPager.setAdapter(mAdapter);
-    }*/
-
     @Inject
     public void useDagger(IPagerPresenter presenter){ //TODO: non-dagger version
         mPresenter = presenter;
@@ -72,11 +65,9 @@ public class PagerActivity extends AppCompatActivity implements IPagerView {
                 mPresenter.setTitle(i);
             }
         });
-
-        //TODO: non-dagger version:
+        //set up the adapter
         mAdapter = new ArticlePagerAdapter(getSupportFragmentManager());
         mPager.setAdapter(mAdapter);
-
         //read the info from the intent of what article we want to show first
         Intent intent = getIntent();
         if(intent != null){

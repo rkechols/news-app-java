@@ -5,6 +5,7 @@ import io.realm.RealmObject;
 
 /**
  * a data container that stores Articles and related data
+ * intended for creation by Gson
  */
 public class ArticlesStorage extends RealmObject {
     //members
