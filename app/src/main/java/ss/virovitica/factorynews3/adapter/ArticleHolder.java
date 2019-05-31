@@ -20,7 +20,6 @@ public class ArticleHolder extends RecyclerView.ViewHolder implements View.OnCli
     private int mIndex;
     private final ImageView mImage;
     private final TextView mTitleText;
-    private final TextView mPreviewText;
     private Context mContext;
 
     //constructor
@@ -31,7 +30,6 @@ public class ArticleHolder extends RecyclerView.ViewHolder implements View.OnCli
         //get the associated views
         mImage = parent.findViewById(R.id.image_preview);
         mTitleText = parent.findViewById(R.id.title_text);
-        mPreviewText = parent.findViewById(R.id.preview_text);
     }
 
     //functions
@@ -42,7 +40,6 @@ public class ArticleHolder extends RecyclerView.ViewHolder implements View.OnCli
         Glide.with(mContext).load(article.getImageURLString()).into(mImage);
         //set text field
         mTitleText.setText(article.getTitle());
-        mPreviewText.setText(article.getDescription());
     }
 
     /**

@@ -7,35 +7,23 @@
     android:id="@+id/preview_view">
 
     <ImageView
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:scaleType="centerCrop"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentStart="true"
+        android:layout_width="@dimen/preview_image_size"
+        android:layout_height="@dimen/preview_image_size"
         android:id="@+id/image_preview"
+        android:scaleType="centerCrop"
+        android:layout_alignParentStart="true"
         android:contentDescription="@string/article_image" />
 
-    <LinearLayout
+    <TextView
         android:layout_width="match_parent"
-        android:layout_height="100dp"
-        android:layout_toRightOf="@id/image_preview"
+        android:layout_height="@dimen/preview_text_size"
+        android:id="@+id/title_text"
         android:layout_toEndOf="@id/image_preview"
-        android:orientation="vertical">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="5dp"
-            android:textSize="20sp"
-            android:id="@+id/title_text"/>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="5dp"
-            android:textSize="20sp"
-            android:id="@+id/preview_text"/>
-
-    </LinearLayout>
+        android:padding="@dimen/small_margin"
+        android:textSize="@dimen/large_text"
+        android:lines="3"
+        android:requiresFadingEdge="vertical"
+        android:fadingEdgeLength="@dimen/fade_margin"
+        android:ellipsize="none"/>
 
 </RelativeLayout>
