@@ -1,6 +1,8 @@
 package ss.virovitica.factorynews3.model;
 
 import android.annotation.SuppressLint;
+import android.os.Parcel;
+import android.os.Parcelable;
 import android.util.Log;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -15,7 +17,7 @@ import ss.virovitica.factorynews3.utility.ArticleErrorException;
 /**
  * a data container that represents a single article
  */
-public class Article extends RealmObject {
+public class Article extends RealmObject implements Parcelable {
     //members
     private String author;
     private String title;
@@ -24,6 +26,26 @@ public class Article extends RealmObject {
     private String urlToImage;
     private String publishedAt;
     private String articleBodyHTML;
+    public static final Creator<Article> CREATOR = new Creator<Article>() { //for Parcelable
+        @Override
+        public Article createFromParcel(Parcel in) {return new Article(in);}
+        @Override
+        public Article[] newArray(int size) {return new Article[size];}
+    };
+
+    //constructor
+    public Article(){}
+
+    //constructor (for Parcelable)
+    protected Article(Parcel in) {
+        author = in.readString();
+        title = in.readString();
+        description = in.readString();
+        url = in.readString();
+        urlToImage = in.readString();
+        publishedAt = in.readString();
+        articleBodyHTML = in.readString();
+    }
 
     //getters
     public String getAuthor() {
@@ -84,5 +106,21 @@ public class Article extends RealmObject {
     public String serialize(){
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         return gson.toJson(this);
+    }
+
+    //***Parcelable***//
+
+    @Override
+    public int describeContents() {return 0;}
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(author);
+        dest.writeString(title);
+        dest.writeString(description);
+        dest.writeString(url);
+        dest.writeString(urlToImage);
+        dest.writeString(publishedAt);
+        dest.writeString(articleBodyHTML);
     }
 }

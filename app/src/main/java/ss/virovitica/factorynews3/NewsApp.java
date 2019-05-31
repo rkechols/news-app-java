@@ -9,7 +9,6 @@ import dagger.android.DispatchingAndroidInjector;
 import dagger.android.HasActivityInjector;
 import dagger.android.support.HasSupportFragmentInjector;
 import io.realm.Realm;
-import io.realm.RealmConfiguration;
 import ss.virovitica.factorynews3.dagger.AppComponent;
 import ss.virovitica.factorynews3.dagger.AppModule;
 import ss.virovitica.factorynews3.dagger.DaggerAppComponent;
@@ -35,8 +34,6 @@ public class NewsApp extends Application implements HasActivityInjector, HasSupp
         mAppComponent = buildComponent();
         mAppComponent.inject(this);
         Realm.init(this);
-        RealmConfiguration config = new RealmConfiguration.Builder().build(); //unneeded
-        Realm.setDefaultConfiguration(config); //unneeded
     }
 
     private AppComponent buildComponent(){

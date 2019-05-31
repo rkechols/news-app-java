@@ -20,10 +20,10 @@ public class ArticleDatabase implements IArticleDatabase {
 
     @Override
     public Article[] getArticles() {
-        mRealm = Realm.getDefaultInstance();
-        final RealmResults<ArticlesStorage> result = mRealm.where(ArticlesStorage.class).findAll();
+        Realm realm = Realm.getDefaultInstance();
+        final RealmResults<ArticlesStorage> result = realm.where(ArticlesStorage.class).findAll();
         ArticlesStorage storage = result.first();
-        mRealm.close();
+        realm.close();
         if(storage == null){
             return new Article[0];
         }
@@ -32,15 +32,15 @@ public class ArticleDatabase implements IArticleDatabase {
 
     @Override
     public void setArticles(final ArticlesStorage articles) {
-        mRealm = Realm.getDefaultInstance();
-        mRealm.executeTransaction(new Realm.Transaction() {
+        Realm realm = Realm.getDefaultInstance();
+        realm.executeTransaction(new Realm.Transaction() {
             @Override
             public void execute(@NotNull Realm realm) {
                 realm.deleteAll();
                 realm.insert(articles);
             }
         });
-        mRealm.close();
+        realm.close();
     }
 
     @Override

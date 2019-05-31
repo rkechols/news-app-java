@@ -9,7 +9,7 @@ import ss.virovitica.factorynews3.pager.IPagerPresenter;
 @Singleton
 public class Refresher {
     //constants
-    private static final int REFRESH_RATE_MS = 1000*30;//*5;
+    private static final int REFRESH_RATE_MS = 1000*60*5;
 
     //members
     private boolean mIsRunning = false;

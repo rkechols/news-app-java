@@ -21,7 +21,7 @@ public class ArticlePagerAdapter extends FragmentStatePagerAdapter {
 
     @Override
     public Fragment getItem(int position) {
-        return ArticleFragment.newInstance(position);
+        return ArticleFragment.newInstance(mArticles[position]);
     }
 
     @Override

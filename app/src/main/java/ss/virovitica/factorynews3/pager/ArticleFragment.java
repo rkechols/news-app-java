@@ -10,11 +10,9 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 import com.bumptech.glide.Glide;
-import javax.inject.Inject;
 import dagger.android.support.AndroidSupportInjection;
 import ss.virovitica.factorynews3.R;
 import ss.virovitica.factorynews3.model.Article;
-import ss.virovitica.factorynews3.model.IArticleDatabase;
 import ss.virovitica.factorynews3.utility.ErrorDialogFragment;
 import static ss.virovitica.factorynews3.utility.ErrorDialogFragment.ERROR_DIALOG;
 
@@ -22,34 +20,30 @@ import static ss.virovitica.factorynews3.utility.ErrorDialogFragment.ERROR_DIALO
  * fragment which displays a single article in full
  */
 public class ArticleFragment extends Fragment {
+    //constants
+    private static final String KEY_ARTICLE = "ss.virovitica.factorynews3.pager.ArticleFragment.articleParcelKey";
     //members
     private Article mArticle;
-    private IArticleDatabase mDatabase;
-    private int mIndex;
 
     //functions
 
-    @Inject
-    public void useDagger(IArticleDatabase database){
-        mDatabase = database;
-    }
-
-    private void setArticle(int index) {
-        mIndex = index;
-    }
-
     //***Fragment***///
 
-    public static ArticleFragment newInstance(int index){
+    public static ArticleFragment newInstance(Article article){
         ArticleFragment newFragment = new ArticleFragment();
-        newFragment.setArticle(index);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable(KEY_ARTICLE, article);
+        newFragment.setArguments(bundle);
         return newFragment;
     }
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         AndroidSupportInjection.inject(this);
-        mArticle = mDatabase.getArticles()[mIndex];
+        Bundle args = getArguments();
+        if(args != null){
+            mArticle = args.getParcelable(KEY_ARTICLE);
+        }
         super.onCreate(savedInstanceState);
     }
 
