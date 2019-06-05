@@ -25,8 +25,6 @@ public class MainActivity extends AppCompatActivity implements IMainView {
 
     //functions
 
-    //@Inject MainPresenter presenter;
-
     @Inject
     public void useDagger(IMainPresenter presenter, ArticleRecyclerAdapter adapter){
         mPresenter = presenter;

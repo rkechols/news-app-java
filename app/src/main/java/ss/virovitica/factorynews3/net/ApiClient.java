@@ -2,7 +2,6 @@ package ss.virovitica.factorynews3.net;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
-
 import io.reactivex.Observable;
 import retrofit2.Retrofit;
 import retrofit2.http.GET;
