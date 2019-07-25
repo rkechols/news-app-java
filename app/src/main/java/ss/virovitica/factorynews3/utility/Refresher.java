@@ -14,7 +14,7 @@ public class Refresher {
     //members
     private boolean mIsRunning = false;
     private IMainPresenter mMainPresenter;
-    private IPagerPresenter mPagerPresenter = null;
+    private IPagerPresenter mPagerPresenter;
     private Handler mHandler;
     private final Runnable mRefresher = new Runnable() {
         @Override

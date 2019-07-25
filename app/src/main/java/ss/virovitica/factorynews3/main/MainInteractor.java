@@ -50,7 +50,8 @@ public class MainInteractor implements IMainInteractor {
                     }
                     @Override
                     public void onComplete() {}
-                }));
+                })
+        );
     }
 
     @Override
